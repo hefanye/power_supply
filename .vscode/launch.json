@@ -1,0 +1,27 @@
+{
+    "configurations": [
+
+        {
+            "cwd": "${workspaceRoot}",
+            "executable": "${command:st-stm32-ide-debug-launch.get-projects-binary-from-context1}",
+            "name": "Debug with OpenOCD",
+            "request": "attach",
+            "type": "cortex-debug",
+            "servertype": "openocd",
+            "configFiles": [
+                "interface/cmsis-dap.cfg",
+                "target/stm32f1x.cfg"
+            ],
+            "serverpath":"C:/Users/fanye/Downloads/xpack-openocd-0.12.0-7-win32-x64/xpack-openocd-0.12.0-7/bin/openocd.exe" ,
+            "searchDir": [
+                "C:/Users/fanye/Downloads/xpack-openocd-0.12.0-7-win32-x64/xpack-openocd-0.12.0-7/openocd/scripts"
+            ],
+        
+            "runToEntryPoint": "main",
+            "showDevDebugOutput": "none",
+            "gdbPath": "C:/Users/fanye/AppData/Local/stm32cube/bundles/gnu-tools-for-stm32/13.3.1+st.9/bin/arm-none-eabi-gdb"
+        },
+       
+  
+    ]
+}
