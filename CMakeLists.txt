@@ -40,6 +40,7 @@ target_compile_options(${CMAKE_PROJECT_NAME} PRIVATE
     -mcpu=cortex-m3
     -mthumb
     -mfloat-abi=soft
+    
 )
 target_link_options(${CMAKE_PROJECT_NAME} PRIVATE
     -mcpu=cortex-m3

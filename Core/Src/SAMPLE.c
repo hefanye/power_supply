@@ -1,6 +1,8 @@
 #include"SAMPLE.h"
 #include"POWER_Param.h"
+#include <stdint.h>
 extern ADC_HandleTypeDef hadc1;
+
 
 uint16_t adc_date[SAMPLE_NUM]={0};            //原始数据
 
@@ -8,7 +10,6 @@ void ADC_START_Init(){
 	HAL_ADCEx_Calibration_Start(&hadc1);
 	HAL_ADC_Start_DMA(&hadc1, (uint32_t*)adc_date, sizeof(adc_date)/sizeof(uint16_t));
 }
-
 //中值滤波（去脉冲）
 #define median_windows  5
 static uint16_t volt_median_buf[median_windows]={0};    //电压中间值
@@ -45,7 +46,7 @@ static uint16_t Average_Filter(uint16_t*buf,uint8_t*idx,uint16_t new_val){
 	//将数据不断存入窗口
 	buf[*idx]=new_val;
 	(*idx)++;
-	if((*idx)>average_windows){
+	if((*idx)>=average_windows){
 		*idx=0;
 	}
 

@@ -119,6 +119,7 @@ int main(void)
   while (1)
   {
     Encoder_Handle();    //编码器处理
+    Key_Task();
     ADC_SAMPLE_Process(); //ADC采样处理
 
     Protection_Check(actual_volt, actual_curr); //保护检测

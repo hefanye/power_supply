@@ -19,7 +19,7 @@ void OLED_DISPLAY_Update(){
 
     //1.显示工作模式
     if(work_mode==MODE_CV){
-        OLED_PrintString(0,0, "MODE:CC",&font16x16,OLED_COLOR_NORMAL);
+        OLED_PrintString(0,0, "MODE:CV",&font16x16,OLED_COLOR_NORMAL);
        OLED_ShowFrame();
 
     }
