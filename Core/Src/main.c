@@ -104,7 +104,7 @@ int main(void)
   MX_TIM4_Init();
   MX_TIM1_Init();
   /* USER CODE BEGIN 2 */
-  Encounter_Init();   //编码器初始化
+  Encoder_Init();   //编码器初始化
   OLED_DISPLAY_Init(); //OLED显示初始化
   PWM_Enable();      //使能PWM输出
   ADC_START_Init(); //ADC采样初始化
@@ -118,7 +118,7 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    Encoder_Handle();    //编码器处理
+    Encoder_Task();    //编码器处理
     Key_Task();
     ADC_SAMPLE_Process(); //ADC采样处理
 
